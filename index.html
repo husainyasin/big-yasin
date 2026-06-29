@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Big Yasin's Coding World</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <canvas id="fireworksCanvas" class="hidden"></canvas>
+    <div id="balloonContainer" class="balloon-container hidden"></div>
+
+    <div class="portal-wrapper">
+        
+        <div class="login-container" id="stage1">
+            <div class="terminal-header">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+            </div>
+            <h1 class="welcome-heading">WELCOME TO</h1>
+            <h2 class="brand-name">BIG YASIN'S<br>CODING WORLD</h2>
+            <div class="separator"></div>
+            <p class="security-prompt">Execute security check to grant access:</p>
+            <p class="question-text">What is your favorite color eiman?</p>
+            
+            <div class="input-group">
+                <div class="password-wrapper">
+                    <input type="password" id="colorInput" placeholder="Enter color response...">
+                    <span id="togglePassword" onclick="togglePasswordVisibility()">👁️</span>
+                </div>
+                <button onclick="handleStage1()">Decrypt & Progress</button>
+            </div>
+            <p class="hint-text">Hint: Take a closer look at the ambient glow bleeding through the interface background... 🔮</p>
+            <p id="errorStage1" class="error-msg"></p>
+        </div>
+
+        <div class="login-container hidden" id="stage2">
+            <div class="terminal-header">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+            </div>
+            <h2 class="warning-title">⚠️ SYSTEM ALERT ⚠️</h2>
+            <p class="suspicious-text">Wait... I'm still suspicious that you aren't the one I actually want to wish! 😈</p>
+            <div class="separator"></div>
+            <p class="question-text">Wait u bookworm not so fast. What is something that you often accuse me of? (which may be true...)</p>
+            <div class="input-group">
+                <input type="text" id="accusationInput" placeholder="Enter accusation...">
+                <button onclick="handleStage2()">Verify Identity</button>
+            </div>
+            <p class="hint-text">Hint: Sounds like silently following someone around online or in the dark... 👀</p>
+            <p id="errorStage2" class="error-msg"></p>
+        </div>
+
+        <div class="main-content hidden" id="mainContent">
+            <div class="welcome-box">
+                <h1 class="glow-text">BIG YASIN WISHES YOU A HAPPY BIRTHDAY!</h1>
+                <p class="fade-in-text">May all your dreams come true, your bookshelf never run out of stories, and you get to read every book on your wishlist. Wishing you a year full of happiness and beautiful new chapters. Happy Birthday! 🖤📚</p>
+                
+                <div class="cake-wrapper">
+                    <div class="cake" id="birthdayCake" onclick="celebrateBlowOut()">
+                        
+                        <div class="candles-row">
+                            <div class="candle c1"><div class="wick"></div><div class="flame"></div></div>
+                            <div class="candle c2"><div class="wick"></div><div class="flame"></div></div>
+                            <div class="candle c3"><div class="wick"></div><div class="flame"></div></div>
+                        </div>
+
+                        <div class="cake-tier tier-top">
+                            <div class="piped-cream"></div>
+                            <div class="frosting"></div>
+                        </div>
+                        <div class="cake-tier tier-bottom">
+                            <div class="piped-cream"></div>
+                            <div class="frosting"></div>
+                        </div>
+                        <div class="cake-plate"></div>
+                    </div>
+                    <p class="gift-hint" id="cakeHint">Make a Wish & Blow the Candles (Click Cake)</p>
+                </div>
+
+                <div class="surprise-message hidden" id="surpriseMessage">
+                    <h2>🎁 ACCESS GRANTED: CELEBRATION MODE 🎁</h2>
+                    <p>Happy Birthday to the girl who likes to read the stories others hesitate to open, finding beauty in the shadows and meaning in every page. May life write you a chapter that's just as unforgettable as your favorite books—only with a much happier ending. 🖤📚</p>
+                    
+                    <div class="separator" style="margin: 1.2rem 0;"></div>
+                    
+                    <p style="color: #ff5555; font-weight: bold; font-family: sans-serif; font-size: 1.05rem; line-height: 1.5;">
+                        ⚠️ Birthday Warning: Lock your bookshelf tonight... I might come and steal a few books from your TBR. Happy Birthday! 🖤📚😂
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,286 @@
+/* --- CORE STYLES & OBSIDIAN THEME --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Consolas', 'Courier New', Courier, monospace, sans-serif;
+}
+
+body {
+    background-color: #06040a;
+    color: #e2d9f3;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+    overflow-y: auto; 
+    position: relative;
+    padding: 20px 0;   
+}
+
+.portal-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    z-index: 10;
+    padding: 10px; 
+}
+
+/* --- TERMINAL INTERFACE --- */
+.login-container {
+    background: rgba(15, 10, 26, 0.95);
+    padding: 2rem 1.5rem; 
+    border-radius: 12px;
+    border: 1px solid #7b2cbf;
+    box-shadow: 0 0 30px rgba(123, 44, 191, 0.3);
+    text-align: center;
+    backdrop-filter: blur(12px);
+    width: 100%;
+    max-width: 440px;
+    transition: all 0.3s ease;
+    margin: auto;
+}
+
+.terminal-header {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 1.2rem;
+}
+.dot { width: 10px; height: 10px; border-radius: 50%; }
+.red { background: #ff5f56; }
+.yellow { background: #ffbd2e; }
+.green { background: #27c93f; }
+
+.welcome-heading { font-size: 0.9rem; letter-spacing: 4px; color: #9d66ff; opacity: 0.8; }
+.brand-name { font-size: 1.8rem; color: #fff; letter-spacing: 2px; line-height: 1.3; margin-top: 5px; }
+.separator { height: 1px; background: linear-gradient(90deg, transparent, #7b2cbf, transparent); margin: 1.5rem 0; }
+.security-prompt { font-size: 0.8rem; color: #6c5a89; text-transform: uppercase; }
+.question-text { font-size: 1.1rem; color: #ffb74d; margin: 0.5rem 0 1.5rem 0; }
+
+.warning-title { color: #ff5555; font-size: 1.4rem; letter-spacing: 1px; }
+.suspicious-text { font-family: sans-serif; font-size: 0.95rem; line-height: 1.4; color: #e2d9f3; margin-top: 10px; }
+.hint-text { font-family: sans-serif; font-size: 0.8rem; color: #8a7aab; margin-top: 15px; font-style: italic; line-height: 1.4; }
+
+/* --- INPUTS & PASSWORD TOGGLE CONTROLS --- */
+.input-group { display: flex; flex-direction: column; gap: 12px; }
+
+.password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+input {
+    background: #0f091c;
+    border: 1px solid #5a379c;
+    padding: 14px;
+    padding-right: 45px; /* Leave extra space inside field for the toggle button */
+    border-radius: 6px;
+    color: #fff;
+    text-align: center;
+    outline: none;
+    font-size: 1rem;
+    width: 100%;
+}
+input:focus { border-color: #a87ffb; box-shadow: 0 0 15px rgba(168, 127, 251, 0.3); }
+
+#togglePassword {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    user-select: none;
+    font-size: 1.1rem;
+    opacity: 0.6;
+    transition: opacity 0.2s ease;
+}
+#togglePassword:hover { opacity: 1; }
+
+button {
+    background: linear-gradient(135deg, #5a189a, #7b2cbf);
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    width: 100%;
+}
+button:hover { transform: translateY(-2px); box-shadow: 0 5px 20px rgba(123, 44, 191, 0.6); }
+.error-msg { color: #ff5555; margin-top: 12px; font-size: 0.85rem; min-height: 18px; }
+.hidden { display: none !important; }
+
+/* --- MAIN BIRTHDAY CONTAINER --- */
+.main-content { text-align: center; width: 100%; max-width: 700px; z-index: 20; padding: 10px; margin: auto; }
+.glow-text { font-size: 2.2rem; color: #fff; line-height: 1.3; text-shadow: 0 0 15px #9d66ff, 0 0 30px #ffb74d; animation: pulseGlow 1.5s infinite alternate; }
+.fade-in-text { color: #c3b4df; font-size: 1.05rem; margin-top: 15px; font-family: sans-serif; }
+
+/* --- PREMIUM ARCHITECTURAL CAKE DESIGN --- */
+.cake-wrapper {
+    position: relative;
+    margin: 4rem auto 1.5rem;
+    width: 240px;
+    height: 200px;
+}
+.cake {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    animation: luxuriousFloat 3.5s infinite ease-in-out;
+}
+
+/* 3D Depth Layer Tiers */
+.cake-tier {
+    position: relative;
+    width: 180px;
+    height: 56px;
+    background: linear-gradient(135deg, #37125c, #1a0433);
+    border-radius: 14px 14px 6px 6px;
+    box-shadow: inset 0 6px 8px rgba(255,255,255,0.08), 0 4px 10px rgba(0,0,0,0.4);
+    z-index: 2;
+    overflow: hidden;
+}
+.tier-top {
+    width: 124px;
+    height: 50px;
+    background: linear-gradient(135deg, #621fa4, #320b5c);
+    margin-bottom: -2px;
+    z-index: 3;
+}
+.cake-plate {
+    width: 230px;
+    height: 14px;
+    background: linear-gradient(to bottom, #4a2f75, #22123b);
+    border-radius: 50%;
+    margin-top: -4px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.7);
+    z-index: 1;
+}
+
+/* Vintage Decorative Drips */
+.frosting {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 18px;
+    background: #ffb74d;
+    border-radius: 12px 12px 0 0;
+    z-index: 4;
+}
+.frosting::after {
+    content: '';
+    position: absolute;
+    top: 14px;
+    left: 0;
+    width: 100%;
+    height: 10px;
+    background: transparent;
+    background-image: radial-gradient(circle at 10px -2px, #ffb74d 14px, transparent 15px);
+    background-size: 20px 20px;
+}
+
+/* Upper Piped Frosting Stars */
+.piped-cream {
+    position: absolute;
+    top: -4px;
+    width: 100%;
+    height: 8px;
+    background-image: radial-gradient(circle, #ffe0b2 5px, transparent 6px);
+    background-size: 14px 14px;
+    z-index: 5;
+}
+
+/* --- LOCKED IN CANDLES MATRIX --- */
+.candles-row {
+    position: absolute;
+    bottom: 104px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    z-index: 10;
+    width: auto;
+}
+.candle {
+    position: relative;
+    width: 8px;
+    height: 42px;
+    background: repeating-linear-gradient(45deg, #ea80fc, #ea80fc 4px, #fff 4px, #fff 8px);
+    border-radius: 3px 3px 2px 2px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.4);
+}
+.wick {
+    position: absolute;
+    top: -5px;
+    left: 3px;
+    width: 2px;
+    height: 5px;
+    background: #222;
+}
+
+/* Curve Alignment Offsets */
+.candle.c1 { transform: translateY(3px); }
+.candle.c2 { transform: translateY(0px); }
+.candle.c3 { transform: translateY(3px); }
+
+/* Fire Flame Glow Mechanics */
+.flame {
+    position: absolute;
+    top: -18px;
+    left: -5px;
+    width: 18px;
+    height: 18px;
+    background: radial-gradient(circle at 50% 85%, #ffffff 20%, #ffeb3b 50%, #ff5722 80%, transparent);
+    border-radius: 50% 50% 20% 50%;
+    transform: rotate(-45deg);
+    box-shadow: 0 0 12px #ff9800, 0 0 24px #ff5722, 0 0 40px rgba(255,87,34,0.4);
+    animation: flickeringFlame 0.5s infinite alternate ease-in-out;
+}
+
+/* Extinguished Target Override States */
+.cake.blown-out .flame {
+    display: none !important;
+}
+.cake.blown-out .candle {
+    background: #2d263b !important;
+    box-shadow: none;
+    transition: all 0.6s ease;
+}
+.cake.blown-out .wick {
+    background: #000;
+}
+
+.gift-hint { margin-top: 25px; font-size: 0.85rem; color: #ffb74d; text-transform: uppercase; animation: blink 1.2s infinite; }
+
+/* --- SURPRISE MESSAGE PANELS --- */
+.surprise-message { background: rgba(15, 8, 28, 0.95); border: 2px solid #ffb74d; padding: 25px 20px; border-radius: 12px; margin-top: 20px; box-shadow: 0 0 20px rgba(255,183,77,0.2); }
+.surprise-message h2 { color: #ffb74d; margin-bottom: 12px; font-size: 1.3rem; }
+.surprise-message p { font-family: sans-serif; line-height: 1.6; }
+
+/* --- BALLOONS & CELEBRATION BACKGROUND --- */
+.balloon-container { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 5; }
+.balloon { position: absolute; bottom: -150px; width: 65px; height: 85px; border-radius: 50%; opacity: 0.8; }
+.balloon::after { content: ""; position: absolute; bottom: -45px; left: 32px; width: 1px; height: 45px; background: rgba(255, 255, 255, 0.25); }
+
+#fireworksCanvas { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 2; }
+
+/* --- KEYFRAMES ENGINE --- */
+@keyframes pulseGlow { from { text-shadow: 0 0 15px #9d66ff, 0 0 25px #ea80fc; } to { text-shadow: 0 0 30px #ffb74d, 0 0 50px #7b2cbf; } }
+@keyframes luxuriousFloat { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-12px) rotate(1deg); } }
+@keyframes flickeringFlame { 
+    0% { transform: rotate(-42deg) scale(0.92); opacity: 0.85; filter: brightness(1); } 
+    100% { transform: rotate(-48deg) scale(1.08); box-shadow: 0 0 15px #ff9800, 0 0 30px #ff5722, 0 0 50px #ff5722; opacity: 1; filter: brightness(1.2); } 
+}
+@keyframes blink { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
